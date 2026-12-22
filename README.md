@@ -20,6 +20,12 @@ sudo apt install g++ make libfltk1.3-dev
 **2. Go to the folder with `pohreb.cpp` and compile**
 
 ```bash
+make
+```
+
+Or without `make`:
+
+```bash
 g++ -O2 pohreb.cpp -o pohreb $(fltk-config --cxxflags --ldflags)
 ```
 
