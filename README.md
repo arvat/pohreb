@@ -1,21 +1,28 @@
-# Beshi
+# Pohreb
 
-A small inventory manager for Linux with the look of Windows 3.11. *Beshi* is how "beci", the cellar, sounds in everyday Moldovan speech: the place where a household keeps its wine, jars and supplies.
+A small inventory manager for Linux with the look of Windows 3.11. *Pohreb* is a word for a cellar, related to Ukrainian *погріб* and Russian *погреб*: the place where a household keeps its wine, jars and supplies.
 
 It is one C++ file, runs on the X Window System, and keeps all your data in one plain text file. It works for a home, a workshop or a small shop.
 
-![Beshi](beshi-preview.png)
+![Pohreb](pohreb-preview.png)
 
 ## Features
 
 - Items with category, location, unit, minimum stock, price and code
 - Goods in and goods out, with a full history and running stock
 - A shopping list of everything below its minimum, with the estimated cost
-- Stock count: type what you really have, and Beshi corrects the differences
+- Stock count: type what you really have, and Pohreb corrects the differences
 - Stock value by category and by location, as a report and a graph
 - Import and export as CSV, for LibreOffice Calc or Excel
 - Search that ignores Romanian diacritics: `feteasca` finds `Fetească`
 - English, Romanian and Russian interface
+- Eight classic looks in the **Look** menu: Windows 3.11, Windows 95, Windows XP, Mac System 7, NeXTSTEP, KDE 2, GNOME 1 and CDE
+
+## Looks
+
+![The eight looks](pohreb-looks.png)
+
+An experiment: every look is drawn by code, from memory, without original artwork. The names belong to their owners; Pohreb is not connected with them.
 
 ## Build
 
@@ -23,17 +30,17 @@ Tested on Ubuntu 24.04.
 
 ```bash
 sudo apt install g++ libfltk1.3-dev
-g++ -O2 beshi.cpp -o beshi $(fltk-config --cxxflags --ldflags)
+g++ -O2 pohreb.cpp -o pohreb $(fltk-config --cxxflags --ldflags)
 ```
 
 ## Run
 
 ```bash
-./beshi                    # uses ~/beshi/beshi.txt
-./beshi path/to/file.txt   # uses your own file
+./pohreb                    # uses ~/pohreb/pohreb.txt
+./pohreb path/to/file.txt   # uses your own file
 ```
 
-If the file does not exist, Beshi creates it.
+If the file does not exist, Pohreb creates it.
 
 ## Data file
 
