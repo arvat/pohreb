@@ -6,6 +6,45 @@ It is one C++ file, runs on the X Window System, and keeps all your data in one 
 
 ![Pohreb](pohreb-preview.png)
 
+## How to compile and run
+
+Tested on Ubuntu 24.04.
+
+**1. Install the compiler and the FLTK library**
+
+```bash
+sudo apt update
+sudo apt install g++ make libfltk1.3-dev
+```
+
+**2. Go to the folder with `pohreb.cpp` and compile**
+
+```bash
+make
+```
+
+Or without `make`:
+
+```bash
+g++ -O2 pohreb.cpp -o pohreb $(fltk-config --cxxflags --ldflags)
+```
+
+**3. Run**
+
+```bash
+./pohreb                    # uses ~/pohreb/pohreb.txt
+./pohreb path/to/file.txt   # uses your own file
+```
+
+If the data file does not exist, Pohreb creates it.
+
+**Optional:** `make install` copies the program to `~/.local/bin`, so you can start it with `pohreb` from any folder. You may need to log out and in once.
+
+**If it does not compile**
+
+- `fltk-config: command not found` or `FL/Fl.H: No such file`: step 1 is missing.
+- `undefined reference to Fl...`: the `$(fltk-config ...)` part must come after `pohreb.cpp`.
+
 ## Features
 
 - Items with category, location, unit, minimum stock, price and code
@@ -17,30 +56,6 @@ It is one C++ file, runs on the X Window System, and keeps all your data in one 
 - Search that ignores Romanian diacritics: `feteasca` finds `Fetească`
 - English, Romanian and Russian interface
 - Eight classic looks in the **Look** menu: Windows 3.11, Windows 95, Windows XP, Mac System 7, NeXTSTEP, KDE 2, GNOME 1 and CDE
-
-## Looks
-
-![The eight looks](pohreb-looks.png)
-
-An experiment: every look is drawn by code, from memory, without original artwork. The names belong to their owners; Pohreb is not connected with them.
-
-## Build
-
-Tested on Ubuntu 24.04.
-
-```bash
-sudo apt install g++ libfltk1.3-dev
-g++ -O2 pohreb.cpp -o pohreb $(fltk-config --cxxflags --ldflags)
-```
-
-## Run
-
-```bash
-./pohreb                    # uses ~/pohreb/pohreb.txt
-./pohreb path/to/file.txt   # uses your own file
-```
-
-If the file does not exist, Pohreb creates it.
 
 ## Data file
 
@@ -74,6 +89,12 @@ Use the **File** menu. Export writes the items or the movements to a CSV file. I
 - One price per item, with no purchase price history and no currency symbol
 - Quantities have at most 2 decimal places
 - No barcode scanner support and no printing
+
+## Looks
+
+![The eight looks](pohreb-looks.png)
+
+An experiment: every look is drawn by code, from memory, without original artwork. The names belong to their owners; Pohreb is not connected with them.
 
 ## Author
 
